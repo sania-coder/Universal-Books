@@ -102,7 +102,17 @@ public class Dashboard extends JFrame {
         add(mainContentPanel, BorderLayout.CENTER);
 
         // Sidebar Button Actions
-        btnHome.addActionListener(e -> cardLayout.show(mainContentPanel, "Home"));
+        btnHome.addActionListener(e -> {
+            // Refresh Home Data by removing old and adding new
+            for (Component comp : mainContentPanel.getComponents()) {
+                if ("HomePanel".equals(comp.getName())) {
+                    mainContentPanel.remove(comp);
+                    break;
+                }
+            }
+            mainContentPanel.add(createHomePanel(), "Home");
+            cardLayout.show(mainContentPanel, "Home");
+        });
         btnBooks.addActionListener(e -> cardLayout.show(mainContentPanel, "Manage Books"));
         btnUsers.addActionListener(e -> cardLayout.show(mainContentPanel, "Manage Users"));
         btnIssue.addActionListener(e -> cardLayout.show(mainContentPanel, "Issue Book"));
@@ -140,6 +150,7 @@ public class Dashboard extends JFrame {
 
     private JPanel createHomePanel() {
         JPanel panel = new JPanel(new GridLayout(2, 2, 20, 20));
+        panel.setName("HomePanel");
         panel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
 
         panel.add(createMetricCard("Total Books", String.valueOf(bookService.getTotalBooksCount()), new Color(39, 174, 96)));
