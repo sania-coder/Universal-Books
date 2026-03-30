@@ -1,74 +1,96 @@
-# Library Management System
+# 📚 Universal Books - Library Management System
 
-A complete Desktop Application for managing a library's books, users, and borrowing systems. Developed using **Java**, **Java Swing**, and **MySQL**, adhering to Model-View-Controller (MVC) best practices.
+![Java](https://img.shields.io/badge/Java-17-orange.svg)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue.svg)
+![Maven](https://img.shields.io/badge/Maven-3.8-red.svg)
+![Platform](https://img.shields.io/badge/Platform-Desktop-lightgrey.svg)
 
-## Features
-* **Authentication**: Dedicated Admin and Student portal logic.
-* **Dashboard**: Dynamic metrics tracking total stock, issued items, and members.
-* **Catalog Management**: Admins can add, update, search, and safely remove books.
-* **Member Management**: Track active students and personnel.
-* **Circulation System**: Issue out books, receive returns, and dynamically restock logic.
-* **Fine Calculation**: Overdue fines automatically calculated upon late checks.
+> A robust, modern, and efficient Desktop Application for managing library operations, including book inventory, user memberships, and book circulation. Built with **Java Swing** and **MySQL**, adhering to Model-View-Controller (MVC) best practices.
 
-## Technology Stack
-- **Core Language**: Java
-- **Database**: MySQL
-- **Database Connectivity**: JDBC (Java Database Connectivity Engine)
-- **GUI Framework**: Java Swing
-- **Visuals**: FlatLaf (Flat Dark Look and Feel) for modern UI elements.
-- **Build System**: Apache Maven (auto-resolves dependencies and builds artifact).
+## ✨ Key Features
 
----
+- 🔐 **Secure Authentication:** Dedicated portals for Administrators and Students with role-based access control.
+- 📊 **Dynamic Dashboard:** Real-time metrics tracking total book stock, active issued items, and registered members.
+- 📚 **Catalog Management:** Admins can seamlessly add, update, search, and safely remove books from the library's catalog.
+- 👥 **Member Management:** Efficiently track and manage active student and staff memberships.
+- 🔄 **Circulation System:** Issue books, process returns, and automatically manage library inventory restocking.
+- 💰 **Automated Fine Calculation:** Overdue fines are automatically computed for late returns based on configurable parameters.
 
-## 🚀 Setup Instructions
+## 🛠️ Technology Stack
 
-### 1. Requirements
+- **Core Language:** Java 17
+- **Database:** MySQL
+- **Database Connectivity:** JDBC (Java Database Connectivity)
+- **GUI Framework:** Java Swing
+- **Modern UI Styling:** FlatLaf (Flat Dark Look and Feel)
+- **Build System:** Apache Maven
+
+## 🚀 Getting Started
+
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing.
+
+### Prerequisites
+
 Ensure you have the following installed on your machine:
-* **Java Development Kit (JDK 17+)**
-* **MySQL Server** (running locally on port `3306`)
-* **Maven** (Not strictly required if running from an IDE like VS Code or IntelliJ that bundles Maven)
 
-### 2. Configure Database
-By default, the application will attempt to connect to your local MySQL using the username `root` and password `sania@12`. 
+- **Java Development Kit (JDK 17 or higher)**
+- **MySQL Server** (running locally on port `3306`)
+- **Apache Maven** (optional if using an IDE with built-in Maven support like IntelliJ IDEA or VS Code)
 
-If your root password is different:
-1. Open `src/main/java/com/library/database/DatabaseConnection.java`
-2. Update the `DB_PASSWORD` or `DB_USER` variable to match your local setup.
+### Database Configuration
 
-### 3. Initialize the Database Schema
-You must initialize the database schema and populate the tables before running the app. We have provided two simple ways:
+By default, the application connects to a local MySQL instance using:
+- **Username:** `root`
+- **Password:** `sania@12`
 
-**Option A (Automatic):**
-1. Open up `src/main/java/com/library/database/SetupDatabase.java` in your IDE.
-2. Click **Run**. It will connect to your MySQL instance directly and generate the full database via `database_schema.sql`.
+**To update credentials:**
+1. Navigate to `src/main/java/com/library/database/DatabaseConnection.java`.
+2. Update the `DB_USER` and `DB_PASSWORD` variables to match your local MySQL configuration.
 
-**Option B (Manual via MySQL Client):**
-Run the attached file against your DB:
-```sql
-SOURCE /path/to/database_schema.sql;
+### Initializing the Database
+
+You must initialize the database schema and populate the necessary tables before running the application. Choose one of the following methods:
+
+**Method A: Automatic Initialization (Recommended)**
+1. Open `src/main/java/com/library/database/SetupDatabase.java` in your IDE.
+2. Run the file. It will automatically connect to your MySQL instance and generate the schema using `database_schema.sql`.
+
+**Method B: Manual Import**
+Execute the provided SQL script against your MySQL server:
+```bash
+mysql -u root -p < database_schema.sql
 ```
 
----
+## 🏃‍♂️ Running the Application
 
-## 🏃 Running the Application
+Once the database is configured, you can launch the application:
 
-Once the database is configured, open the **`src/main/java/com/library/Main.java`** file in your IDE (VS Code, Eclipse, or IntelliJ) and press **Run**.
+**Via IDE:**
+Open `src/main/java/com/library/Main.java` in your preferred IDE and click **Run**.
 
-Alternatively, if using the command line with Maven installed, type:
+**Via Command Line (Maven):**
+Navigate to the project root directory and execute:
 ```bash
 mvn clean package
 java -jar target/LibraryManagementSystem-1.0-SNAPSHOT.jar
 ```
 
-### Initial Credentials
-A default System Administrator account is generated so you can instantly access the system.
+### 🔑 Default Credentials
+
+A default System Administrator account is pre-configured for instant access:
+
 - **Email:** `admin@library.com`
 - **Password:** `admin123`
 
+## 🏗️ Architecture Overview
+
+The project follows a modular structure based on the MVC architectural pattern:
+
+- **`com.library.model`**: Contains POJOs (Plain Old Java Objects) representing core entities like `Book`, `User`, `IssuedBook`, and `Fine`.
+- **`com.library.database`**: Manages JDBC connections, connection pooling, and database schema initialization.
+- **`com.library.service`**: Encapsulates business logic, data validation, transactional SQL operations, and complex calculations.
+- **`com.library.ui`**: Houses the Java Swing visual components (Panels/Frames), ensuring clean separation from the service layer.
+
 ---
 
-## Project Architecture
-- **`com.library.model`**: Defines pure Java representations of our objects (`Book`, `User`, `IssuedBook`, `Fine`).
-- **`com.library.database`**: Manages the persistent JDBC connection streams and table generation.
-- **`com.library.service`**: Encapsulates data validation, transactional SQL logic, and fine calculations.
-- **`com.library.ui`**: Contains the visual Swing forms (Panels / Frames) interacting strictly cleanly with the `service` layer.
+*Developed with ❤️ by the Universal-Books Team.*
